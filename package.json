@@ -1,0 +1,35 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build && vite build --ssr src/render.tsx --outDir .ssr --emptyOutDir && node scripts/prerender.mjs",
+    "build:all-stories": "SHOW_ALL_STORIES=1 OUT_DIR=dist-all npm run build",
+    "preview": "vite preview",
+    "test": "npm run build && npm run build:all-stories && playwright test --trace off"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

@@ -11,4 +11,7 @@ test('the resume downloads and carries no phone number', async ({ request }) => 
   expect(text).toContain('reyterence.a.egoc@gmail.com');
   expect(text).toContain('linkedin.com/in/reyterenceegoc');
   expect(text).not.toMatch(/\+63|\b907\b/);
+  // Names kept out of this repository: PRIVATE_WORDS="one,two" npm test
+  const flat = text.toLowerCase().replace(/\s+/g, ' ');
+  for (const word of (process.env.PRIVATE_WORDS ?? '').toLowerCase().split(',').filter(Boolean)) expect(flat).not.toContain(word);
 });

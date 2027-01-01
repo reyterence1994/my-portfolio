@@ -23,10 +23,8 @@ test('the full build has every story, each in the same shape', async ({ page }) 
   for (const story of stories) {
     await page.goto(`${ALL_STORIES_SITE}/stories/${story.slug}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(story.name);
-    await expect(page.locator('article').getByRole('heading', { level: 2 })).toHaveText(story.sections.length ? headings : []);
-    const live = page.getByRole('link', { name: 'Open the live app' });
-    if (story.liveUrl) await expect(live).toHaveAttribute('href', story.liveUrl);
-    else await expect(live).toHaveCount(0);
+    await expect(page.locator('article').getByRole('heading', { level: 2 })).toHaveText(headings);
+    await expect(page.getByRole('link', { name: 'Open the live app' })).toHaveAttribute('href', story.liveUrl);
   }
 });
 
@@ -45,27 +43,22 @@ test('each story leads to the next, and a lone story does not link to itself', a
   }
 });
 
-test('KRT Trucking shows only captioned sample screens', async ({ page }) => {
-  await page.goto('/stories/krt-trucking');
-  await expect(page.getByText('The bookings and people shown are made up.')).toBeVisible();
-  await expect(page.locator('figcaption')).toHaveCount(3);
-  await expect(page.locator('a[href*="krt-trucking-booking"]')).toHaveCount(0);
-});
-
 test('the main page lists the apps in order', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#apps').getByRole('link', { name: /^(Read|See)/ })).toHaveText([
-    'Read the JT Homestay story', 'Read the Timeoff story', 'See the KRT Trucking screens',
+    'Read the JT Homestay story', 'Read the Timeoff story',
   ]);
+  // The pictures fill the row, without an empty column.
+  const row = (await page.locator('#apps ul').first().boundingBox())!;
+  const last = (await page.locator('#apps img').last().boundingBox())!;
+  expect(last.x + last.width).toBeCloseTo(row.x + row.width, 0);
 });
 
 for (const story of stories) {
   test(`${story.name} has real screenshots and the right amount of text`, async ({ page }) => {
     const words = story.sections.flatMap((s) => s.paragraphs).join(' ').split(/\s+/).length;
-    if (story.sections.length) {
-      expect(words).toBeGreaterThanOrEqual(300);
-      expect(words).toBeLessThanOrEqual(450);
-    }
+    expect(words).toBeGreaterThanOrEqual(300);
+    expect(words).toBeLessThanOrEqual(450);
     for (const section of story.sections) expect(section.paragraphs.length, section.heading).toBeGreaterThan(0);
     expect(story.shots.length).toBeGreaterThanOrEqual(2);
     expect(story.shots.length).toBeLessThanOrEqual(4);

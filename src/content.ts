@@ -21,21 +21,16 @@ export interface Shot {
   alt: string;
   width: number;
   height: number;
-  caption?: string;
 }
 
 export interface Story {
   slug: string;
   name: string;
   summary: string;
-  /** Shown above the screenshots when there is no full story. */
-  intro?: string;
-  /** null when the app is not open to visitors */
-  liveUrl: string | null;
+  liveUrl: string;
   /** Set to true only when the app's owner has agreed to be featured. */
   published: boolean;
   shots: Shot[];
-  /** Leave empty to show only the screenshots and their captions. */
   sections: { heading: string; paragraphs: string[] }[];
 }
 
@@ -182,20 +177,6 @@ export const stories: Story[] = [
         'I would also require backups to be encrypted. At the moment the app gives a warning and continues without it.',
       ] },
     ],
-  },
-  {
-    slug: 'krt-trucking',
-    name: 'KRT Trucking',
-    summary: 'Container bookings and billing across two yards',
-    intro: 'A few sample screens from a booking system for container yards in Manila and Mandaue, Cebu. The bookings and people shown are made up.',
-    liveUrl: null,
-    published: true,
-    shots: [
-      { src: '/shots/krt-trucking/bookings.webp', alt: 'The bookings screen for the Manila yard with filters and a warning on one booking, using sample data', width: 1600, height: 738, caption: 'Each yard has its own list. Staff can filter it, export it to Excel and see when a delivery order is about to expire.' },
-      { src: '/shots/krt-trucking/new-booking.webp', alt: 'The form for a new trucking booking, with fields for yard, client, container and driver', width: 1600, height: 1000, caption: 'The app gives each new booking its number when the form is saved.' },
-      { src: '/shots/krt-trucking/details.webp', alt: 'The details of one sample booking, with its client, container, delivery address and status', width: 1600, height: 1000, caption: 'Everything about a booking is in one place, with a clear warning when a date is close.' },
-    ],
-    sections: [],
   },
 ];
 

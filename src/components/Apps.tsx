@@ -8,7 +8,7 @@ export function Apps({ stories }: { stories: Story[] }) {
       <p className="mt-4 max-w-2xl text-lg text-soft">
         I wrote the requirements, directed AI tools to build the code, tested the features and put the apps online.
       </p>
-      <ul className={`mt-10 grid gap-x-7 gap-y-12 ${stories.length > 1 ? 'md:grid-cols-[1.55fr_1fr_1fr]' : ''}`}>
+      <ul className={`mt-10 grid gap-x-7 gap-y-12 ${stories.length > 1 ? 'md:grid-cols-[1.55fr_1fr]' : ''}`}>
         {stories.map((story) => (
           <li key={story.slug} className={stories.length > 1 ? '' : 'grid items-center gap-x-12 gap-y-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'}>
             {story.shots[0] && (
@@ -19,7 +19,7 @@ export function Apps({ stories }: { stories: Story[] }) {
               <h3 className="text-2xl font-bold">{story.name}</h3>
               <p className="mt-1 text-soft">{story.summary}</p>
               <a href={`/stories/${story.slug}`} className="mt-2 inline-block font-semibold text-blue underline">
-                {story.sections.length ? `Read the ${story.name} story` : `See the ${story.name} screens`}
+                Read the {story.name} story
               </a>
             </div>
           </li>

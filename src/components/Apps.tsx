@@ -19,7 +19,7 @@ export function Apps({ stories }: { stories: Story[] }) {
               <h3 className="text-2xl font-bold">{story.name}</h3>
               <p className="mt-1 text-soft">{story.summary}</p>
               <a href={`/stories/${story.slug}`} className="mt-2 inline-block font-semibold text-blue underline">
-                Read the {story.name} story
+                {story.sections.length ? `Read the ${story.name} story` : `See the ${story.name} screens`}
               </a>
             </div>
           </li>

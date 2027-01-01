@@ -21,16 +21,21 @@ export interface Shot {
   alt: string;
   width: number;
   height: number;
+  caption?: string;
 }
 
 export interface Story {
   slug: string;
   name: string;
   summary: string;
-  liveUrl: string;
+  /** Shown above the screenshots when there is no full story. */
+  intro?: string;
+  /** null when the app is not open to visitors */
+  liveUrl: string | null;
   /** Set to true only when the app's owner has agreed to be featured. */
   published: boolean;
   shots: Shot[];
+  /** Leave empty to show only the screenshots and their captions. */
   sections: { heading: string; paragraphs: string[] }[];
 }
 
@@ -112,6 +117,39 @@ export const testing: { title: string; text: string }[] = [
 
 export const stories: Story[] = [
   {
+    slug: 'jt-homestay',
+    name: 'JT Homestay',
+    summary: 'Online room booking for a homestay in Lapu-Lapu',
+    liveUrl: 'https://jt-homestay.vercel.app',
+    published: true,
+    shots: [
+      { src: '/shots/jt-homestay/home.webp', alt: 'The JT Homestay main page with a search for dates and guests over a photo of the house', width: 1600, height: 1000 },
+      { src: '/shots/jt-homestay/rooms.webp', alt: 'The room list, showing a family room with its price, guest limit and a button to choose dates', width: 1600, height: 1000 },
+      { src: '/shots/jt-homestay/availability.webp', alt: 'The availability page with a date search and a monthly calendar', width: 1600, height: 1000 },
+    ],
+    sections: [
+      { heading: 'The problem', paragraphs: [
+        'A small homestay rents a few rooms by the night. Guests need to know which dates are free and what the stay will cost before they ask for a room. The owner needs requests that are complete, priced correctly and free of clashes.',
+        'Online booking brings its own risks. Two people can want the same dates, a price can be changed in the browser before it is sent, and automated scripts can flood a form with fake requests.',
+      ] },
+      { heading: 'What I decided', paragraphs: [
+        'The server makes every decision that matters. It works out the price from the room, guests and nights, whatever the browser sends. It also checks the dates again at the moment of saving, so a request that clashes with a confirmed stay in the same room is refused.',
+        'I kept the owner in control. A booking starts as a request and becomes confirmed only after the owner reviews it. Each phone number can have only a few requests waiting at once, and a human check stops automated scripts.',
+        'Guests do not need an account. They can look up or cancel a booking with its reference and the phone number they used. A wrong reference and a wrong phone number get the same answer, so the page gives nothing away to someone guessing.',
+      ] },
+      { heading: 'How it was tested', paragraphs: [
+        'More than 70 automated tests cover pricing, dates, bookings, cancellations and guest comments. They include the awkward cases: leap days, stays that cross a year, a check-in on someone else\'s check-out day, and a stay that has already started.',
+        'Other tests check what happens when something fails. If a payment screenshot cannot be uploaded, the booking request is still saved. If the database stops answering, the guest sees an error instead of waiting forever.',
+      ] },
+      { heading: 'The result', paragraphs: [
+        'The site is live. Guests can browse rooms with prices, search for free dates on a calendar, send a booking request with proof of payment and check its status later. The owner manages reservations and guest comments in the same app.',
+      ] },
+      { heading: 'What I would improve', paragraphs: [
+        'The tests run when someone starts them. I would run them automatically on every change, as Timeoff already does. I would also move the limits on repeated requests into the database, because they are kept in memory today and reset when the server restarts.',
+      ] },
+    ],
+  },
+  {
     slug: 'timeoff',
     name: 'Timeoff',
     summary: 'Leave requests and approvals for teams',
@@ -144,6 +182,20 @@ export const stories: Story[] = [
         'I would also require backups to be encrypted. At the moment the app gives a warning and continues without it.',
       ] },
     ],
+  },
+  {
+    slug: 'krt-trucking',
+    name: 'KRT Trucking',
+    summary: 'Container bookings and billing across two yards',
+    intro: 'A few sample screens from a booking system for container yards in Manila and Mandaue, Cebu. The bookings and people shown are made up.',
+    liveUrl: null,
+    published: true,
+    shots: [
+      { src: '/shots/krt-trucking/bookings.webp', alt: 'The bookings screen for the Manila yard with filters and a warning on one booking, using sample data', width: 1600, height: 738, caption: 'Each yard has its own list. Staff can filter it, export it to Excel and see when a delivery order is about to expire.' },
+      { src: '/shots/krt-trucking/new-booking.webp', alt: 'The form for a new trucking booking, with fields for yard, client, container and driver', width: 1600, height: 1000, caption: 'The app gives each new booking its number when the form is saved.' },
+      { src: '/shots/krt-trucking/details.webp', alt: 'The details of one sample booking, with its client, container, delivery address and status', width: 1600, height: 1000, caption: 'Everything about a booking is in one place, with a clear warning when a date is close.' },
+    ],
+    sections: [],
   },
 ];
 

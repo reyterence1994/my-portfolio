@@ -7,6 +7,7 @@ function Figure({ shot, first }: { shot: Shot; first?: boolean }) {
     <figure className="my-10">
       <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={first ? 'eager' : 'lazy'}
         className="h-auto w-full rounded-sm border border-line" />
+      {shot.caption && <figcaption className="mt-3 max-w-prose text-lg">{shot.caption}</figcaption>}
     </figure>
   );
 }
@@ -20,8 +21,10 @@ export function StoryPage({ story, next }: { story: Story; next?: Story }) {
         <p><a href="/#apps" className="font-semibold text-blue underline">All apps</a></p>
         <h1 className="mt-4 text-[min(clamp(2.5rem,6.2vw,5.25rem),13vw)] leading-none font-bold">{story.name}</h1>
         <p className="mt-5 max-w-2xl text-xl text-soft">{story.summary}</p>
-        <p className="mt-6"><a href={story.liveUrl} className="inline-block rounded-sm bg-rust px-5 py-3 font-bold text-white hover:brightness-90">Open the live app</a></p>
+        {story.intro && <p className="mt-5 max-w-prose text-lg">{story.intro}</p>}
+        {story.liveUrl && <p className="mt-6"><a href={story.liveUrl} className="inline-block rounded-sm bg-rust px-5 py-3 font-bold text-white hover:brightness-90">Open the live app</a></p>}
         {cover && <Figure shot={cover} first />}
+        {story.sections.length === 0 && rest.map((shot) => <Figure key={shot.src} shot={shot} />)}
         {story.sections.map((section, i) => (
           <div key={section.heading}>
             <section className="grid gap-x-12 gap-y-3 border-t border-line py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
